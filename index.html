@@ -1343,10 +1343,10 @@ body {
 // ============================================================
 // SUPABASE CONFIG — ISI DI SINI SETELAH SETUP
 // ============================================================
-const SUPABASE_URL = 'GANTI_DENGAN_PROJECT_URL_ANDA';
-const SUPABASE_KEY = 'GANTI_DENGAN_ANON_KEY_ANDA';
+const SUPABASE_URL = 'https://iplbqokohnoimanffnwq.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlwbGJxb2tvaG5vaW1hbmZmbndxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5NzM5MTEsImV4cCI6MjA5NTU0OTkxMX0.4UL0A--N_xa3JGZN2mffHW6XDhVIl9-_cehBHvuz-nQ';
 
-const useSupabase = SUPABASE_URL !== 'GANTI_DENGAN_PROJECT_URL_ANDA';
+const useSupabase = SUPABASE_URL !== 'https://iplbqokohnoimanffnwq.supabase.co/rest/v1/';
 
 async function supabaseInsert(table, data) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {

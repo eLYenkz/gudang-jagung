@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Check List</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Check List">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   CSS VARIABLES & RESET
+============================================= */
+:root {
+  --amber: #F59E0B;
+  --amber-light: #FCD34D;
+  --amber-pale: #FFFBEB;
+  --amber-dark: #B45309;
+  --emerald: #059669;
+  --emerald-light: #34D399;
+  --emerald-pale: #ECFDF5;
+  --slot-a: #F59E0B;
+  --slot-a-pale: #FFFBEB;
+  --slot-a-border: #FCD34D;
+  --slot-b: #059669;
+  --slot-b-pale: #ECFDF5;
+  --slot-b-border: #6EE7B7;
+  --dark: #0F172A;
+  --dark2: #1E293B;
+  --dark3: #334155;
+  --mid: #64748B;
+  --light: #94A3B8;
+  --pale: #F1F5F9;
+  --white: #FFFFFF;
+  --danger: #EF4444;
+  --danger-pale: #FEF2F2;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+  --ff-head: 'Syne', sans-serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--pale);
+  color: var(--dark);
+  min-height: 100vh;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   BOTTOM NAV (mobile)
+============================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  background: var(--dark);
+  display: flex;
+  align-items: stretch;
+  z-index: 200;
+  padding-bottom: var(--safe-bottom);
+  box-shadow: 0 -2px 20px rgba(0,0,0,0.25);
+}
+.bnav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--ff-body);
+  position: relative;
+}
+.bnav-btn.active { color: var(--amber); }
+.bnav-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 2px;
+  background: var(--amber);
+  border-radius: 0 0 3px 3px;
+}
+.bnav-icon { font-size: 22px; line-height: 1; }
+.bnav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* =============================================
+   MAIN LAYOUT
+============================================= */
+.app-wrap {
+  padding-bottom: calc(64px + var(--safe-bottom));
+  min-height: 100vh;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* =============================================
+   PAGE HEADER
+============================================= */
+.page-header {
+  background: var(--dark);
+  padding: 20px 16px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.page-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.page-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-logo-icon { font-size: 24px; }
+.page-logo-text {
+  font-family: var(--ff-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 0.3px;
+}
+.page-title {
+  font-family: var(--ff-head);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mid);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   CONTENT WRAPPER
+============================================= */
+.content { padding: 16px; }
+
+/* =============================================
+   SLOT CONTAINER (Paralel)
+============================================= */
+.slots-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =============================================
+   SLOT CARD
+============================================= */
+.slot-card {
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s;
+}
+.slot-card.slot-a { border-color: var(--slot-a-border); }
+.slot-card.slot-b { border-color: var(--slot-b-border); }
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+.slot-header.slot-a { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.slot-header.slot-b { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+
+.slot-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slot-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.slot-a .slot-dot { background: var(--slot-a); }
+.slot-b .slot-dot { background: var(--slot-b); }
+
+.slot-label {
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.slot-a .slot-label { color: var(--amber-dark); }
+.slot-b .slot-label { color: #065F46; }
+
+.slot-close-btn {
+  background: rgba(0,0,0,0.1);
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.slot-body { padding: 14px; }
+
+/* open slot B button */
+.open-slot-b-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed var(--slot-b-border);
+  border-radius: var(--radius);
+  background: var(--slot-b-pale);
+  color: var(--emerald);
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.open-slot-b-btn:hover { background: #D1FAE5; }
+
+/* =============================================
+   FORM ELEMENTS
+============================================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.form-group:last-child { margin-bottom: 0; }
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--mid);
+}
+
+.form-input {
+  font-family: var(--ff-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+  background: var(--pale);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+.form-input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  background: var(--white);
+}
+.form-input::placeholder { color: #CBD5E1; }
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+/* =============================================
+   SECTION DIVIDER
+============================================= */
+.sec-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+.sec-label {
+  font-family: var(--ff-head);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--light);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* =============================================
+   KA BLOCK
+============================================= */
+.ka-block {
+  background: var(--pale);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.ka-block:last-child { margin-bottom: 0; }
+
+.ka-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ka-block-title {
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dark3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ka-num-badge {
+  background: var(--dark);
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.ka-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ka-cell { display: flex; flex-direction: column; gap: 3px; }
+.ka-cell-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--light);
+  text-align: center;
+}
+.ka-input {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--dark);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 7px 2px;
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+  transition: border-color 0.15s;
+}
+.ka-input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 2px rgba(245,158,11,0.15);
+}
+
+.ka-rata-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.ka-rata-label { font-size: 12px; font-weight: 500; color: var(--mid); }
+.ka-rata-val {
+  font-family: var(--ff-head);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.ka-karung-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.ka-karung-label { font-size: 12px; font-weight: 500; color: var(--mid); flex-shrink: 0; }
+.ka-karung-input {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 7px 10px;
+  outline: none;
+  width: 90px;
+  -webkit-appearance: none;
+  transition: border-color 0.15s;
+}
+.ka-karung-input:focus { border-color: var(--amber); }
+.ka-karung-unit { font-size: 12px; color: var(--light); }
+
+/* =============================================
+   ADD KA BUTTON
+============================================= */
+.add-ka-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--mid);
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+.add-ka-btn:hover { border-color: var(--amber); color: var(--amber-dark); background: var(--amber-pale); }
+
+/* =============================================
+   COUNTER
+============================================= */
+.counter-wrap {
+  background: var(--dark2);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.counter-title {
+  font-family: var(--ff-head);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--amber);
+}
+.counter-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.counter-num {
+  font-family: var(--ff-head);
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--white);
+  min-width: 120px;
+  text-align: center;
+  line-height: 1;
+}
+.counter-pm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.counter-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, opacity 0.1s;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.counter-btn:active { transform: scale(0.92); }
+.counter-btn-plus { background: var(--amber); color: var(--dark); }
+.counter-btn-minus { background: rgba(255,255,255,0.12); color: var(--white); border: 2px solid rgba(255,255,255,0.18); }
+
+.counter-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.counter-manual-label { font-size: 11px; color: var(--light); flex-shrink: 0; }
+.counter-manual-input {
+  font-family: var(--ff-head);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--white);
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-xs);
+  padding: 8px;
+  outline: none;
+  width: 80px;
+  -webkit-appearance: none;
+}
+.counter-manual-input:focus { border-color: var(--amber); }
+.counter-reset-btn {
+  font-family: var(--ff-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.4);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.counter-reset-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.4); }
+
+/* =============================================
+   TOTAL SUMMARY BAR
+============================================= */
+.total-bar {
+  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.total-bar-label { font-size: 12px; font-weight: 600; color: rgba(120,60,0,0.8); }
+.total-bar-right { display: flex; align-items: baseline; gap: 4px; }
+.total-bar-val {
+  font-family: var(--ff-head);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1;
+}
+.total-bar-unit { font-size: 13px; font-weight: 600; color: rgba(120,60,0,0.7); }
+
+/* =============================================
+   SAVE BUTTON
+============================================= */
+.save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: var(--dark);
+  color: var(--amber);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--ff-head);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s;
+  margin-top: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.save-btn:active { transform: scale(0.98); background: var(--dark2); }
+
+/* =============================================
+   SMALL BUTTONS
+============================================= */
+.btn-sm {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s;
+}
+.btn-sm-danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.btn-sm-danger:active { background: var(--danger); color: white; }
+.btn-sm-outline { border-color: var(--border); color: var(--mid); background: transparent; }
+
+/* =============================================
+   PENGIRIMAN — METODE TABS
+============================================= */
+.metode-tabs {
+  display: flex;
+  background: var(--pale);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.metode-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.metode-tab.active {
+  background: var(--dark);
+  color: var(--amber);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =============================================
+   TRUK KECIL BLOCK
+============================================= */
+.truk-kecil-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.truk-kecil-head {
+  background: var(--pale);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.truk-kecil-title {
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tk-num {
+  background: var(--dark);
+  color: var(--amber);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.truk-kecil-body { padding: 14px; }
+
+/* =============================================
+   KOMBINASI TIMELINE
+============================================= */
+.komb-timeline { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.komb-entry {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+.komb-entry-head {
+  background: var(--pale);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.komb-entry-label {
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--dark3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.komb-type-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.komb-type-muat { background: #FEF3C7; color: var(--amber-dark); }
+.komb-type-ngepok { background: #D1FAE5; color: #065F46; }
+.komb-entry-body { padding: 14px; }
+
+.komb-add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.komb-add-btn {
+  flex: 1;
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed;
+  background: transparent;
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.komb-add-muat { border-color: var(--slot-a-border); color: var(--amber-dark); }
+.komb-add-muat:active { background: var(--amber-pale); }
+.komb-add-ngepok { border-color: var(--slot-b-border); color: var(--emerald); }
+.komb-add-ngepok:active { background: var(--slot-b-pale); }
+
+/* =============================================
+   HISTORY
+============================================= */
+.history-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.filter-input {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  color: var(--dark);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.filter-input:focus { border-color: var(--amber); }
+
+.history-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.history-tab {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-family: var(--ff-head);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--mid);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.history-tab.active {
+  background: var(--dark);
+  color: var(--amber);
+  border-color: var(--dark);
+}
+
+.history-list { display: flex; flex-direction: column; gap: 10px; }
+
+.history-card {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.history-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.history-nopol {
+  font-family: var(--ff-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.history-time {
+  font-size: 11px;
+  color: var(--light);
+  text-align: right;
+}
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.history-chip {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mid);
+  background: var(--pale);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+.history-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.history-karung {
+  font-family: var(--ff-head);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--amber-dark);
+}
+.history-karung span { font-size: 11px; font-weight: 500; color: var(--mid); margin-left: 4px; }
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: var(--white);
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  border-radius: var(--radius-sm);
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: all 0.18s;
+}
+.export-btn:active { background: var(--danger-pale); }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--light);
+}
+.empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state-text { font-size: 14px; font-weight: 500; }
+
+/* =============================================
+   TOAST
+============================================= */
+.toast-wrap {
+  position: fixed;
+  top: 16px;
+  left: 16px; right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--dark);
+  color: var(--white);
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+  animation: toastIn 0.3s ease;
+  pointer-events: auto;
+}
+.toast.success { border-left: 3px solid #10B981; }
+.toast.error { border-left: 3px solid var(--danger); }
+@keyframes toastIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes toastOut {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-20px); opacity: 0; }
+}
+
+/* =============================================
+   MODAL CONFIRM
+============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 500;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  transform: translateY(20px);
+  transition: transform 0.2s;
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+.modal-title {
+  font-family: var(--ff-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.modal-text { font-size: 14px; color: var(--mid); margin-bottom: 20px; line-height: 1.5; }
+.modal-actions { display: flex; gap: 10px; }
+.modal-btn {
+  flex: 1;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: var(--ff-head);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.modal-btn-cancel { background: var(--pale); color: var(--mid); }
+.modal-btn-confirm { background: var(--dark); color: var(--amber); }
+
+/* =============================================
+   SCROLLABLE SECTION
+============================================= */
+.scroll-section { overflow-x: hidden; }
+
+/* =============================================
+   UTILITY
+============================================= */
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.text-muted { color: var(--mid); font-size: 12px; }
+.hidden { display: none !important; }
+.w-full { width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">Konfirmasi</div>
+    <div class="modal-text" id="modalText">Apakah Anda yakin?</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="modal-btn modal-btn-confirm" id="modalConfirmBtn">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-wrap">
+
+  <!-- ==================== PENERIMAAN ==================== -->
+  <div class="tab-panel active" id="panel-penerimaan">
+    <div class="page-header">
+      <div class="page-header-top">
+        <div class="page-logo">
+          <span class="page-logo-icon">🌽</span>
+          <span class="page-logo-text">Gudang Jagung</span>
+        </div>
+      </div>
+      <div class="page-title">📥 Penerimaan</div>
+    </div>
+
+    <div class="content">
+      <!-- Slot A Penerimaan -->
+      <div id="pnr-slot-a-wrap">
+        <div class="slot-card slot-a" id="pnr-slot-a">
+          <div class="slot-header slot-a">
+            <div class="slot-badge">
+              <div class="slot-dot"></div>
+              <div class="slot-label">Slot A</div>
+            </div>
+          </div>
+          <div class="slot-body" id="pnr-slot-a-body">
+            <!-- generated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot B Penerimaan -->
+      <div id="pnr-slot-b-wrap" class="mt-12">
+        <div id="pnr-slot-b-closed">
+          <button class="open-slot-b-btn" onclick="openSlotB('pnr')">
+            ＋ Buka Slot B (Paralel)
+          </button>
+        </div>
+        <div id="pnr-slot-b-open" class="hidden">
+          <div class="slot-card slot-b">
+            <div class="slot-header slot-b">
+              <div class="slot-badge">
+                <div class="slot-dot"></div>
+                <div class="slot-label">Slot B</div>
+              </div>
+              <button class="slot-close-btn" onclick="closeSlotB('pnr')">✕ Tutup Slot B</button>
+            </div>
+            <div class="slot-body" id="pnr-slot-b-body">
+              <!-- generated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PENGIRIMAN ==================== -->
+  <div class="tab-panel" id="panel-pengiriman">
+    <div class="page-header">
+      <div class="page-header-top">
+        <div class="page-logo">
+          <span class="page-logo-icon">🌽</span>
+          <span class="page-logo-text">Gudang Jagung</span>
+        </div>
+      </div>
+      <div class="page-title">📤 Pengiriman</div>
+    </div>
+
+    <div class="content">
+      <!-- Data Truk Besar -->
+      <div class="slot-card" style="border-color:var(--border);margin-bottom:12px;">
+        <div class="slot-header" style="background:var(--pale);">
+          <div class="slot-badge">
+            <div class="slot-label" style="color:var(--dark3);font-size:12px;">🚛 Data Truk Besar</div>
+          </div>
+        </div>
+        <div class="slot-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Nomor Polisi</label>
+              <input type="text" class="form-input" id="kir-nopol" placeholder="B 1234 XY" style="text-transform:uppercase">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor HP Sopir</label>
+              <input type="tel" class="form-input" id="kir-hp" placeholder="0812-xxxx">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Nama Sopir</label>
+              <input type="text" class="form-input" id="kir-sopir" placeholder="Nama sopir">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Ekspedisi</label>
+              <input type="text" class="form-input" id="kir-ekspedisi" placeholder="Nama ekspedisi">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metode Tabs -->
+      <div class="metode-tabs">
+        <button class="metode-tab active" onclick="setMetode('muat')" id="mtab-muat">🏭 Muat</button>
+        <button class="metode-tab" onclick="setMetode('ngepok')" id="mtab-ngepok">🚛 Ngepok</button>
+        <button class="metode-tab" onclick="setMetode('kombinasi')" id="mtab-kombinasi">⚡ Kombi</button>
+      </div>
+
+      <!-- MUAT -->
+      <div id="msec-muat">
+        <!-- Slot A Muat -->
+        <div class="slot-card slot-a" style="margin-bottom:12px;">
+          <div class="slot-header slot-a">
+            <div class="slot-badge">
+              <div class="slot-dot"></div>
+              <div class="slot-label">Slot A</div>
+            </div>
+          </div>
+          <div class="slot-body">
+            <div class="counter-wrap" id="muat-counter-a-wrap">
+              <div class="counter-title">Jumlah Karung — Slot A</div>
+              <div class="counter-main">
+                <div class="counter-pm-wrap">
+                  <button class="counter-btn counter-btn-plus" ontouchstart="startCounterHold('muat-a',1)" ontouchend="stopCounterHold()" onmousedown="startCounterHold('muat-a',1)" onmouseup="stopCounterHold()">+</button>
+                </div>
+                <div class="counter-num" id="muat-a-display">0</div>
+                <div class="counter-pm-wrap">
+                  <button class="counter-btn counter-btn-minus" ontouchstart="startCounterHold('muat-a',-1)" ontouchend="stopCounterHold()" onmousedown="startCounterHold('muat-a',-1)" onmouseup="stopCounterHold()">−</button>
+                </div>
+              </div>
+              <div class="counter-manual-row">
+                <span class="counter-manual-label">Ketik langsung:</span>
+                <input type="number" class="counter-manual-input" id="muat-a-manual" placeholder="0" min="0" oninput="setCounterManual('muat-a', this.value)">
+              </div>
+              <button class="counter-reset-btn" onclick="resetCounter('muat-a')">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot B Muat (opsional) -->
+        <div id="muat-slot-b-closed">
+          <button class="open-slot-b-btn" onclick="openSlotB('muat')">
+            ＋ Buka Slot B (Paralel)
+          </button>
+        </div>
+        <div id="muat-slot-b-open" class="hidden" style="margin-bottom:12px;">
+          <div class="slot-card slot-b">
+            <div class="slot-header slot-b">
+              <div class="slot-badge">
+                <div class="slot-dot"></div>
+                <div class="slot-label">Slot B</div>
+              </div>
+              <button class="slot-close-btn" onclick="closeSlotB('muat')">✕ Tutup Slot B</button>
+            </div>
+            <div class="slot-body">
+              <div class="counter-wrap">
+                <div class="counter-title">Jumlah Karung — Slot B</div>
+                <div class="counter-main">
+                  <div class="counter-pm-wrap">
+                    <button class="counter-btn counter-btn-plus" ontouchstart="startCounterHold('muat-b',1)" ontouchend="stopCounterHold()" onmousedown="startCounterHold('muat-b',1)" onmouseup="stopCounterHold()">+</button>
+                  </div>
+                  <div class="counter-num" id="muat-b-display">0</div>
+                  <div class="counter-pm-wrap">
+                    <button class="counter-btn counter-btn-minus" ontouchstart="startCounterHold('muat-b',-1)" ontouchend="stopCounterHold()" onmousedown="startCounterHold('muat-b',-1)" onmouseup="stopCounterHold()">−</button>
+                  </div>
+                </div>
+                <div class="counter-manual-row">
+                  <span class="counter-manual-label">Ketik langsung:</span>
+                  <input type="number" class="counter-manual-input" id="muat-b-manual" placeholder="0" min="0" oninput="setCounterManual('muat-b', this.value)">
+                </div>
+                <button class="counter-reset-btn" onclick="resetCounter('muat-b')">↺ Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="total-bar" id="muat-total-bar">
+          <div class="total-bar-label">Total Karung (Muat)</div>
+          <div class="total-bar-right">
+            <span class="total-bar-val" id="muat-total-val">0</span>
+            <span class="total-bar-unit">karung</span>
+          </div>
+        </div>
+
+        <button class="save-btn" onclick="simpanPengiriman()">💾 Simpan Pengiriman</button>
+      </div>
+
+      <!-- NGEPOK -->
+      <div id="msec-ngepok" class="hidden">
+        <div id="ngepok-list"></div>
+        <button class="open-slot-b-btn" style="border-color:var(--border);color:var(--mid);background:var(--white);margin-bottom:12px;" onclick="addTrukKecil('ngepok')">
+          ＋ Tambah Truk Kecil
+        </button>
+
+        <div class="total-bar">
+          <div class="total-bar-label">Total Karung (Ngepok)</div>
+          <div class="total-bar-right">
+            <span class="total-bar-val" id="ngepok-total-val">0</span>
+            <span class="total-bar-unit">karung</span>
+          </div>
+        </div>
+        <button class="save-btn" onclick="simpanPengiriman()">💾 Simpan Pengiriman</button>
+      </div>
+
+      <!-- KOMBINASI -->
+      <div id="msec-kombinasi" class="hidden">
+        <div class="komb-add-row">
+          <button class="komb-add-btn komb-add-muat" onclick="addKombEntry('muat')">🏭 + Muat</button>
+          <button class="komb-add-btn komb-add-ngepok" onclick="addKombEntry('ngepok')">🚛 + Truk Kecil</button>
+        </div>
+        <div class="komb-timeline" id="komb-timeline"></div>
+
+        <div class="total-bar">
+          <div class="total-bar-label">Total Karung (Kombinasi)</div>
+          <div class="total-bar-right">
+            <span class="total-bar-val" id="komb-total-val">0</span>
+            <span class="total-bar-unit">karung</span>
+          </div>
+        </div>
+        <button class="save-btn" onclick="simpanPengiriman()">💾 Simpan Pengiriman</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HISTORY ==================== -->
+  <div class="tab-panel" id="panel-history">
+    <div class="page-header">
+      <div class="page-header-top">
+        <div class="page-logo">
+          <span class="page-logo-icon">🌽</span>
+          <span class="page-logo-text">Gudang Jagung</span>
+        </div>
+      </div>
+      <div class="page-title">📋 History & Laporan</div>
+    </div>
+
+    <div class="content">
+      <!-- Export -->
+      <button class="export-btn" onclick="exportPDF()">
+        📄 Export PDF
+      </button>
+
+      <!-- Filters -->
+      <div class="history-filters">
+        <div class="form-group">
+          <label class="form-label">Cari (Nopol / Sopir / Supplier)</label>
+          <input type="text" class="filter-input" id="filter-search" placeholder="Ketik untuk cari..." oninput="renderHistory()">
+        </div>
+        <div class="filter-row">
+          <div class="form-group">
+            <label class="form-label">Dari Tanggal</label>
+            <input type="date" class="filter-input" id="filter-date-from" onchange="renderHistory()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sampai Tanggal</label>
+            <input type="date" class="filter-input" id="filter-date-to" onchange="renderHistory()">
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="form-group">
+            <label class="form-label">Supplier</label>
+            <input type="text" class="filter-input" id="filter-supplier" placeholder="Nama supplier..." oninput="renderHistory()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ekspedisi</label>
+            <input type="text" class="filter-input" id="filter-ekspedisi" placeholder="Nama ekspedisi..." oninput="renderHistory()">
+          </div>
+        </div>
+      </div>
+
+      <!-- History Tabs -->
+      <div class="history-tabs">
+        <button class="history-tab active" onclick="setHistoryTab('penerimaan')" id="htab-penerimaan">📥 Penerimaan</button>
+        <button class="history-tab" onclick="setHistoryTab('pengiriman')" id="htab-pengiriman">📤 Pengiriman</button>
+      </div>
+
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+</div><!-- end app-wrap -->
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" onclick="switchTab('penerimaan')" id="bnav-penerimaan">
+    <span class="bnav-icon">📥</span>
+    <span class="bnav-label">Penerimaan</span>
+  </button>
+  <button class="bnav-btn" onclick="switchTab('pengiriman')" id="bnav-pengiriman">
+    <span class="bnav-icon">📤</span>
+    <span class="bnav-label">Pengiriman</span>
+  </button>
+  <button class="bnav-btn" onclick="switchTab('history')" id="bnav-history">
+    <span class="bnav-icon">📋</span>
+    <span class="bnav-label">History</span>
+  </button>
+</nav>
+
+<script>
+// ============================================================
+// SUPABASE CONFIG — ISI DI SINI SETELAH SETUP
+// ============================================================
+const SUPABASE_URL = 'GANTI_DENGAN_PROJECT_URL_ANDA';
+const SUPABASE_KEY = 'GANTI_DENGAN_ANON_KEY_ANDA';
+
+const useSupabase = SUPABASE_URL !== 'GANTI_DENGAN_PROJECT_URL_ANDA';
+
+async function supabaseInsert(table, data) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+async function supabaseFetch(table, filters) {
+  let url = `${SUPABASE_URL}/rest/v1/${table}?order=tanggal.desc`;
+  if (filters) url += '&' + filters;
+  const res = await fetch(url, {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`
+    }
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+// ============================================================
+// STATE (localStorage sebagai cache/offline fallback)
+// ============================================================
+const DB_KEY = 'gudang_jagung_v1';
+let state = loadState();
+
+let counterVals = { 'muat-a': 0, 'muat-b': 0 };
+let counterHoldTimer = null;
+let counterHoldInterval = null;
+
+let pnrSlots = { a: initPnrSlot(), b: initPnrSlot() };
+let pnrSlotBOpen = false;
+let muatSlotBOpen = false;
+
+let ngepokList = []; // [{id, nopol, sopir, supplier, counter, ka, rata, netto}]
+let kombList   = []; // [{id, type:'muat'|'ngepok', counter?, nopol?, ...}]
+let entryIdCounter = 0;
+
+let currentMetode = 'muat';
+let currentHistoryTab = 'penerimaan';
+
+// ============================================================
+// LOCAL STORAGE
+// ============================================================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { penerimaan: [], pengiriman: [] };
+}
+function saveState() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ============================================================
+// INIT SLOT
+// ============================================================
+function initPnrSlot() {
+  return {
+    nopol: '', sopir: '', supplier: '',
+    kaBlocks: [initKABlock()]
+  };
+}
+function initKABlock() {
+  return { id: ++entryIdCounter, ka: ['','','','','',''], rata: null, karung: '' };
+}
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.getElementById('bnav-' + tab).classList.add('active');
+  if (tab === 'history') renderHistory();
+}
+
+// ============================================================
+// SLOT B
+// ============================================================
+function openSlotB(ctx) {
+  if (ctx === 'pnr') {
+    pnrSlotBOpen = true;
+    document.getElementById('pnr-slot-b-closed').classList.add('hidden');
+    document.getElementById('pnr-slot-b-open').classList.remove('hidden');
+    renderPnrSlot('b');
+  } else if (ctx === 'muat') {
+    muatSlotBOpen = true;
+    document.getElementById('muat-slot-b-closed').classList.add('hidden');
+    document.getElementById('muat-slot-b-open').classList.remove('hidden');
+    updateMuatTotal();
+  }
+}
+function closeSlotB(ctx) {
+  if (ctx === 'pnr') {
+    pnrSlotBOpen = false;
+    pnrSlots.b = initPnrSlot();
+    document.getElementById('pnr-slot-b-closed').classList.remove('hidden');
+    document.getElementById('pnr-slot-b-open').classList.add('hidden');
+  } else if (ctx === 'muat') {
+    muatSlotBOpen = false;
+    counterVals['muat-b'] = 0;
+    document.getElementById('muat-b-display').textContent = '0';
+    const m = document.getElementById('muat-b-manual');
+    if (m) m.value = '';
+    document.getElementById('muat-slot-b-closed').classList.remove('hidden');
+    document.getElementById('muat-slot-b-open').classList.add('hidden');
+    updateMuatTotal();
+  }
+}
+
+// ============================================================
+// RENDER PENERIMAAN SLOT
+// ============================================================
+function renderPnrSlot(slotKey) {
+  const slot = pnrSlots[slotKey];
+  const container = document.getElementById(`pnr-slot-${slotKey}-body`);
+  const isMulti = slot.kaBlocks.length > 1;
+
+  let html = `
+    <div class="form-group">
+      <label class="form-label">Nomor Polisi</label>
+      <input type="text" class="form-input" id="pnr-${slotKey}-nopol" value="${slot.nopol}" placeholder="B 1234 XY" style="text-transform:uppercase" oninput="pnrSlots['${slotKey}'].nopol=this.value">
+    </div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Nama Sopir</label>
+        <input type="text" class="form-input" id="pnr-${slotKey}-sopir" value="${slot.sopir}" placeholder="Nama sopir" oninput="pnrSlots['${slotKey}'].sopir=this.value">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Supplier</label>
+        <input type="text" class="form-input" id="pnr-${slotKey}-supplier" value="${slot.supplier}" placeholder="Nama supplier" oninput="pnrSlots['${slotKey}'].supplier=this.value">
+      </div>
+    </div>
+    <div class="sec-divider"></div>
+    <div class="sec-label">Kadar Air</div>
+    <div id="pnr-${slotKey}-ka-list">
+  `;
+
+  slot.kaBlocks.forEach((block, idx) => {
+    html += renderKABlock(block, idx, slotKey, isMulti);
+  });
+
+  html += `</div>
+    <button class="add-ka-btn" onclick="addKABlock('${slotKey}')">＋ Tambah KA</button>
+  `;
+
+  // total karung jika multi
+  if (isMulti) {
+    const total = slot.kaBlocks.reduce((s, b) => s + (parseInt(b.karung) || 0), 0);
+    html += `
+      <div class="total-bar" style="margin-top:14px;">
+        <div class="total-bar-label">Total Karung Slot ${slotKey.toUpperCase()}</div>
+        <div class="total-bar-right">
+          <span class="total-bar-val" id="pnr-${slotKey}-total">${total}</span>
+          <span class="total-bar-unit">karung</span>
+        </div>
+      </div>
+    `;
+  }
+
+  html += `<button class="save-btn" onclick="simpanPenerimaan('${slotKey}')">💾 Simpan Penerimaan Slot ${slotKey.toUpperCase()}</button>`;
+
+  container.innerHTML = html;
+}
+
+function renderKABlock(block, idx, slotKey, isMulti) {
+  const rataText = block.rata !== null ? block.rata.toFixed(2) + '%' : '—';
+  let html = `
+    <div class="ka-block" id="pnr-kb-${block.id}">
+      <div class="ka-block-head">
+        <div class="ka-block-title">
+          <span class="ka-num-badge">KA #${idx+1}</span> Kadar Air
+        </div>
+        ${idx > 0 ? `<button class="btn-sm btn-sm-danger" onclick="removeKABlock('${slotKey}', ${block.id})">✕</button>` : ''}
+      </div>
+      <div class="ka-grid">
+        ${[1,2,3,4,5,6].map(n => `
+          <div class="ka-cell">
+            <div class="ka-cell-label">KA${n}</div>
+            <input type="number" step="0.01" class="ka-input" id="pnr-ka-${block.id}-${n}"
+              value="${block.ka[n-1]}" placeholder="—"
+              oninput="updateKARata('${slotKey}',${block.id})">
+          </div>
+        `).join('')}
+      </div>
+      <div class="ka-rata-row">
+        <div class="ka-rata-label">Rata-rata KA</div>
+        <div class="ka-rata-val" id="pnr-rata-${block.id}">${rataText}</div>
+      </div>
+      ${isMulti ? `
+      <div class="ka-karung-row">
+        <div class="ka-karung-label">Jml Karung:</div>
+        <input type="number" class="ka-karung-input" id="pnr-karung-${block.id}"
+          value="${block.karung}" placeholder="0" min="0"
+          oninput="updateKarung('${slotKey}',${block.id},this.value)">
+        <span class="ka-karung-unit">karung</span>
+      </div>` : ''}
+    </div>
+  `;
+  return html;
+}
+
+function addKABlock(slotKey) {
+  const slot = pnrSlots[slotKey];
+  slot.kaBlocks.push(initKABlock());
+  renderPnrSlot(slotKey);
+}
+
+function removeKABlock(slotKey, blockId) {
+  const slot = pnrSlots[slotKey];
+  slot.kaBlocks = slot.kaBlocks.filter(b => b.id !== blockId);
+  renderPnrSlot(slotKey);
+}
+
+function updateKARata(slotKey, blockId) {
+  const slot = pnrSlots[slotKey];
+  const block = slot.kaBlocks.find(b => b.id === blockId);
+  if (!block) return;
+  const vals = [];
+  for (let n = 1; n <= 6; n++) {
+    const el = document.getElementById(`pnr-ka-${blockId}-${n}`);
+    if (el) block.ka[n-1] = el.value;
+    const v = parseFloat(el?.value);
+    if (!isNaN(v) && el?.value !== '') vals.push(v);
+  }
+  block.rata = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+  const rataEl = document.getElementById(`pnr-rata-${blockId}`);
+  if (rataEl) rataEl.textContent = block.rata !== null ? block.rata.toFixed(2)+'%' : '—';
+  updatePnrTotal(slotKey);
+}
+
+function updateKarung(slotKey, blockId, val) {
+  const slot = pnrSlots[slotKey];
+  const block = slot.kaBlocks.find(b => b.id === blockId);
+  if (block) block.karung = val;
+  updatePnrTotal(slotKey);
+}
+
+function updatePnrTotal(slotKey) {
+  const slot = pnrSlots[slotKey];
+  const total = slot.kaBlocks.reduce((s,b) => s + (parseInt(b.karung)||0), 0);
+  const el = document.getElementById(`pnr-${slotKey}-total`);
+  if (el) el.textContent = total;
+}
+
+// ============================================================
+// SAVE PENERIMAAN
+// ============================================================
+function simpanPenerimaan(slotKey) {
+  const slot = pnrSlots[slotKey];
+
+  // Sync input values
+  slot.nopol = document.getElementById(`pnr-${slotKey}-nopol`)?.value?.trim() || '';
+  slot.sopir = document.getElementById(`pnr-${slotKey}-sopir`)?.value?.trim() || '';
+  slot.supplier = document.getElementById(`pnr-${slotKey}-supplier`)?.value?.trim() || '';
+
+  if (!slot.nopol || !slot.sopir || !slot.supplier) {
+    showToast('Lengkapi data kendaraan Slot ' + slotKey.toUpperCase(), 'error');
+    return;
+  }
+
+  const hasKA = slot.kaBlocks.some(b => b.rata !== null);
+  if (!hasKA) {
+    showToast('Isi minimal 1 data kadar air', 'error');
+    return;
+  }
+
+  const isMulti = slot.kaBlocks.length > 1;
+  const totalKarung = isMulti ? slot.kaBlocks.reduce((s,b) => s+(parseInt(b.karung)||0), 0) : 0;
+
+  const record = {
+    id: Date.now() + Math.random(),
+    type: 'penerimaan',
+    slot: slotKey.toUpperCase(),
+    nopol: slot.nopol.toUpperCase(),
+    sopir: slot.sopir,
+    supplier: slot.supplier,
+    ka_list: slot.kaBlocks.map(b => ({
+      ka: [...b.ka],
+      rata: b.rata,
+      karung: b.karung
+    })),
+    total_karung: totalKarung,
+    tanggal: new Date().toISOString()
+  };
+
+  state.penerimaan.push(record);
+  saveState();
+
+  if (useSupabase) {
+    supabaseInsert('penerimaan', {
+      slot: record.slot,
+      nopol: record.nopol,
+      sopir: record.sopir,
+      supplier: record.supplier,
+      ka_list: record.ka_list,
+      total_karung: record.total_karung,
+      tanggal: record.tanggal
+    }).catch(e => console.warn('Supabase error:', e));
+  }
+
+  showToast(`✅ Penerimaan Slot ${slotKey.toUpperCase()} disimpan!`, 'success');
+
+  // Reset slot
+  pnrSlots[slotKey] = initPnrSlot();
+  renderPnrSlot(slotKey);
+}
+
+// ============================================================
+// COUNTER (with hold)
+// ============================================================
+function startCounterHold(key, delta) {
+  adjustCounter(key, delta);
+  counterHoldTimer = setTimeout(() => {
+    counterHoldInterval = setInterval(() => adjustCounter(key, delta), 80);
+  }, 400);
+}
+function stopCounterHold() {
+  clearTimeout(counterHoldTimer);
+  clearInterval(counterHoldInterval);
+}
+function adjustCounter(key, delta) {
+  counterVals[key] = Math.max(0, (counterVals[key] || 0) + delta);
+  const el = document.getElementById(key + '-display');
+  if (el) el.textContent = counterVals[key];
+  const manual = document.getElementById(key + '-manual');
+  if (manual) manual.value = counterVals[key];
+  updateMuatTotal();
+  updateKombTotal();
+}
+function setCounterManual(key, val) {
+  counterVals[key] = Math.max(0, parseInt(val) || 0);
+  const el = document.getElementById(key + '-display');
+  if (el) el.textContent = counterVals[key];
+  updateMuatTotal();
+  updateKombTotal();
+}
+function resetCounter(key) {
+  counterVals[key] = 0;
+  const el = document.getElementById(key + '-display');
+  if (el) el.textContent = '0';
+  const manual = document.getElementById(key + '-manual');
+  if (manual) manual.value = '';
+  updateMuatTotal();
+  updateKombTotal();
+}
+function updateMuatTotal() {
+  let total = counterVals['muat-a'] || 0;
+  if (muatSlotBOpen) total += counterVals['muat-b'] || 0;
+  const el = document.getElementById('muat-total-val');
+  if (el) el.textContent = total;
+}
+
+// ============================================================
+// METODE
+// ============================================================
+function setMetode(m) {
+  currentMetode = m;
+  ['muat','ngepok','kombinasi'].forEach(x => {
+    document.getElementById('mtab-'+x)?.classList.toggle('active', x===m);
+    const sec = document.getElementById('msec-'+x);
+    if (sec) sec.classList.toggle('hidden', x!==m);
+  });
+}
+
+// ============================================================
+// TRUK KECIL (NGEPOK)
+// ============================================================
+function addTrukKecil(mode, listRef) {
+  const id = ++entryIdCounter;
+  const entry = {
+    id, nopol:'', sopir:'', supplier:'',
+    ka:['','','','','',''], rata:null, counterVal:0, netto:''
+  };
+  if (mode === 'ngepok') {
+    ngepokList.push(entry);
+    renderNgepokList();
+  } else if (mode === 'komb') {
+    return entry; // used by komb
+  }
+}
+
+function removeTrukKecil(id, mode) {
+  if (mode === 'ngepok') {
+    ngepokList = ngepokList.filter(t => t.id !== id);
+    renderNgepokList();
+  } else if (mode === 'komb') {
+    kombList = kombList.filter(e => e.id !== id);
+    renderKombTimeline();
+  }
+}
+
+function renderNgepokList() {
+  const container = document.getElementById('ngepok-list');
+  container.innerHTML = ngepokList.map((tk, idx) => renderTrukKecilHTML(tk, idx, 'ngepok')).join('');
+  updateNgepokTotal();
+}
+
+function renderTrukKecilHTML(tk, idx, mode) {
+  const rataText = tk.rata !== null ? tk.rata.toFixed(2)+'%' : '—';
+  return `
+    <div class="truk-kecil-card">
+      <div class="truk-kecil-head">
+        <div class="truk-kecil-title">
+          <span class="tk-num">${idx+1}</span> Truk Kecil #${idx+1}
+        </div>
+        <button class="btn-sm btn-sm-danger" onclick="removeTrukKecil(${tk.id},'${mode}')">✕ Hapus</button>
+      </div>
+      <div class="truk-kecil-body">
+        <div class="form-group">
+          <label class="form-label">Nomor Polisi</label>
+          <input type="text" class="form-input" value="${tk.nopol}" placeholder="Nomor polisi" style="text-transform:uppercase"
+            oninput="updateTK(${tk.id},'${mode}','nopol',this.value)">
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Nama Sopir</label>
+            <input type="text" class="form-input" value="${tk.sopir}" placeholder="Nama sopir"
+              oninput="updateTK(${tk.id},'${mode}','sopir',this.value)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Supplier</label>
+            <input type="text" class="form-input" value="${tk.supplier}" placeholder="Supplier"
+              oninput="updateTK(${tk.id},'${mode}','supplier',this.value)">
+          </div>
+        </div>
+
+        <div class="sec-divider"></div>
+        <div class="counter-wrap" style="margin-bottom:12px;">
+          <div class="counter-title">Jumlah Karung Truk Kecil #${idx+1}</div>
+          <div class="counter-main">
+            <div class="counter-pm-wrap">
+              <button class="counter-btn counter-btn-plus"
+                ontouchstart="startTKCounterHold(${tk.id},'${mode}',1)" ontouchend="stopCounterHold()"
+                onmousedown="startTKCounterHold(${tk.id},'${mode}',1)" onmouseup="stopCounterHold()">+</button>
+            </div>
+            <div class="counter-num" id="tk-counter-${tk.id}">${tk.counterVal}</div>
+            <div class="counter-pm-wrap">
+              <button class="counter-btn counter-btn-minus"
+                ontouchstart="startTKCounterHold(${tk.id},'${mode}',-1)" ontouchend="stopCounterHold()"
+                onmousedown="startTKCounterHold(${tk.id},'${mode}',-1)" onmouseup="stopCounterHold()">−</button>
+            </div>
+          </div>
+          <div class="counter-manual-row">
+            <span class="counter-manual-label">Ketik langsung:</span>
+            <input type="number" class="counter-manual-input" id="tk-manual-${tk.id}"
+              value="${tk.counterVal||''}" placeholder="0" min="0"
+              oninput="setTKCounterManual(${tk.id},'${mode}',this.value)">
+          </div>
+          <button class="counter-reset-btn" onclick="resetTKCounter(${tk.id},'${mode}')">↺ Reset</button>
+        </div>
+
+        <div class="sec-label">Kadar Air</div>
+        <div class="ka-block">
+          <div class="ka-grid">
+            ${[1,2,3,4,5,6].map(n => `
+              <div class="ka-cell">
+                <div class="ka-cell-label">KA${n}</div>
+                <input type="number" step="0.01" class="ka-input" id="tk-ka-${tk.id}-${n}"
+                  value="${tk.ka[n-1]}" placeholder="—"
+                  oninput="updateTKKA(${tk.id},'${mode}')">
+              </div>
+            `).join('')}
+          </div>
+          <div class="ka-rata-row">
+            <div class="ka-rata-label">Rata-rata KA</div>
+            <div class="ka-rata-val" id="tk-rata-${tk.id}">${rataText}</div>
+          </div>
+          <div class="ka-karung-row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+            <div class="ka-karung-label">Netto:</div>
+            <input type="number" step="0.01" class="ka-karung-input" style="width:110px;"
+              id="tk-netto-${tk.id}" value="${tk.netto}" placeholder="0.00"
+              oninput="updateTK(${tk.id},'${mode}','netto',this.value)">
+            <span class="ka-karung-unit">kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateTK(id, mode, field, value) {
+  const list = mode === 'ngepok' ? ngepokList : kombList;
+  const tk = list.find(t => t.id === id);
+  if (tk) tk[field] = value;
+}
+
+function startTKCounterHold(id, mode, delta) {
+  adjustTKCounter(id, mode, delta);
+  counterHoldTimer = setTimeout(() => {
+    counterHoldInterval = setInterval(() => adjustTKCounter(id, mode, delta), 80);
+  }, 400);
+}
+
+function adjustTKCounter(id, mode, delta) {
+  const list = mode === 'ngepok' ? ngepokList : kombList;
+  const tk = list.find(t => t.id === id);
+  if (!tk) return;
+  tk.counterVal = Math.max(0, (tk.counterVal||0) + delta);
+  const el = document.getElementById(`tk-counter-${id}`);
+  if (el) el.textContent = tk.counterVal;
+  const m = document.getElementById(`tk-manual-${id}`);
+  if (m) m.value = tk.counterVal;
+  if (mode === 'ngepok') updateNgepokTotal();
+  else updateKombTotal();
+}
+
+function setTKCounterManual(id, mode, val) {
+  const list = mode === 'ngepok' ? ngepokList : kombList;
+  const tk = list.find(t => t.id === id);
+  if (!tk) return;
+  tk.counterVal = Math.max(0, parseInt(val)||0);
+  const el = document.getElementById(`tk-counter-${id}`);
+  if (el) el.textContent = tk.counterVal;
+  if (mode === 'ngepok') updateNgepokTotal();
+  else updateKombTotal();
+}
+
+function resetTKCounter(id, mode) {
+  const list = mode === 'ngepok' ? ngepokList : kombList;
+  const tk = list.find(t => t.id === id);
+  if (!tk) return;
+  tk.counterVal = 0;
+  const el = document.getElementById(`tk-counter-${id}`);
+  if (el) el.textContent = 0;
+  const m = document.getElementById(`tk-manual-${id}`);
+  if (m) m.value = '';
+  if (mode === 'ngepok') updateNgepokTotal();
+  else updateKombTotal();
+}
+
+function updateTKKA(id, mode) {
+  const list = mode === 'ngepok' ? ngepokList : kombList;
+  const tk = list.find(t => t.id === id);
+  if (!tk) return;
+  const vals = [];
+  for (let n = 1; n <= 6; n++) {
+    const el = document.getElementById(`tk-ka-${id}-${n}`);
+    if (el) tk.ka[n-1] = el.value;
+    const v = parseFloat(el?.value);
+    if (!isNaN(v) && el?.value !== '') vals.push(v);
+  }
+  tk.rata = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+  const rataEl = document.getElementById(`tk-rata-${id}`);
+  if (rataEl) rataEl.textContent = tk.rata !== null ? tk.rata.toFixed(2)+'%' : '—';
+}
+
+function updateNgepokTotal() {
+  const total = ngepokList.reduce((s,t) => s+(t.counterVal||0), 0);
+  const el = document.getElementById('ngepok-total-val');
+  if (el) el.textContent = total;
+}
+
+// ============================================================
+// KOMBINASI
+// ============================================================
+function addKombEntry(type) {
+  const id = ++entryIdCounter;
+  if (type === 'muat') {
+    counterVals['komb-' + id] = 0;
+    kombList.push({ id, type:'muat', counterVal:0 });
+  } else {
+    kombList.push({ id, type:'ngepok', nopol:'', sopir:'', supplier:'', ka:['','','','','',''], rata:null, counterVal:0, netto:'' });
+  }
+  renderKombTimeline();
+}
+
+function removeKombEntry(id) {
+  kombList = kombList.filter(e => e.id !== id);
+  renderKombTimeline();
+}
+
+function renderKombTimeline() {
+  const container = document.getElementById('komb-timeline');
+  container.innerHTML = kombList.map((entry, idx) => {
+    if (entry.type === 'muat') {
+      const key = 'komb-' + entry.id;
+      counterVals[key] = entry.counterVal || 0;
+      return `
+        <div class="komb-entry">
+          <div class="komb-entry-head">
+            <div class="komb-entry-label">
+              <span class="komb-type-badge komb-type-muat">🏭 Muat</span>
+              Entry #${idx+1}
+            </div>
+            <button class="btn-sm btn-sm-danger" onclick="removeKombEntry(${entry.id})">✕</button>
+          </div>
+          <div class="komb-entry-body">
+            <div class="counter-wrap">
+              <div class="counter-title">Karung dari Gudang</div>
+              <div class="counter-main">
+                <div class="counter-pm-wrap">
+                  <button class="counter-btn counter-btn-plus"
+                    ontouchstart="startKombMuatHold(${entry.id},1)" ontouchend="stopCounterHold()"
+                    onmousedown="startKombMuatHold(${entry.id},1)" onmouseup="stopCounterHold()">+</button>
+                </div>
+                <div class="counter-num" id="komb-muat-display-${entry.id}">${entry.counterVal||0}</div>
+                <div class="counter-pm-wrap">
+                  <button class="counter-btn counter-btn-minus"
+                    ontouchstart="startKombMuatHold(${entry.id},-1)" ontouchend="stopCounterHold()"
+                    onmousedown="startKombMuatHold(${entry.id},-1)" onmouseup="stopCounterHold()">−</button>
+                </div>
+              </div>
+              <div class="counter-manual-row">
+                <span class="counter-manual-label">Ketik langsung:</span>
+                <input type="number" class="counter-manual-input" id="komb-muat-manual-${entry.id}"
+                  value="${entry.counterVal||''}" placeholder="0" min="0"
+                  oninput="setKombMuatManual(${entry.id},this.value)">
+              </div>
+              <button class="counter-reset-btn" onclick="resetKombMuat(${entry.id})">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="komb-entry">
+          <div class="komb-entry-head">
+            <div class="komb-entry-label">
+              <span class="komb-type-badge komb-type-ngepok">🚛 Ngepok</span>
+              Entry #${idx+1}
+            </div>
+            <button class="btn-sm btn-sm-danger" onclick="removeKombEntry(${entry.id})">✕</button>
+          </div>
+          <div class="komb-entry-body">
+            ${renderTrukKecilHTML(entry, idx, 'komb')}
+          </div>
+        </div>
+      `;
+    }
+  }).join('');
+  updateKombTotal();
+}
+
+function startKombMuatHold(id, delta) {
+  adjustKombMuat(id, delta);
+  counterHoldTimer = setTimeout(() => {
+    counterHoldInterval = setInterval(() => adjustKombMuat(id, delta), 80);
+  }, 400);
+}
+function adjustKombMuat(id, delta) {
+  const entry = kombList.find(e => e.id === id);
+  if (!entry) return;
+  entry.counterVal = Math.max(0, (entry.counterVal||0) + delta);
+  const el = document.getElementById(`komb-muat-display-${id}`);
+  if (el) el.textContent = entry.counterVal;
+  const m = document.getElementById(`komb-muat-manual-${id}`);
+  if (m) m.value = entry.counterVal;
+  updateKombTotal();
+}
+function setKombMuatManual(id, val) {
+  const entry = kombList.find(e => e.id === id);
+  if (!entry) return;
+  entry.counterVal = Math.max(0, parseInt(val)||0);
+  const el = document.getElementById(`komb-muat-display-${id}`);
+  if (el) el.textContent = entry.counterVal;
+  updateKombTotal();
+}
+function resetKombMuat(id) {
+  const entry = kombList.find(e => e.id === id);
+  if (!entry) return;
+  entry.counterVal = 0;
+  const el = document.getElementById(`komb-muat-display-${id}`);
+  if (el) el.textContent = 0;
+  const m = document.getElementById(`komb-muat-manual-${id}`);
+  if (m) m.value = '';
+  updateKombTotal();
+}
+function updateKombTotal() {
+  const total = kombList.reduce((s, e) => s + (e.counterVal||0), 0);
+  const el = document.getElementById('komb-total-val');
+  if (el) el.textContent = total;
+}
+
+// ============================================================
+// SAVE PENGIRIMAN
+// ============================================================
+function simpanPengiriman() {
+  const nopol = document.getElementById('kir-nopol')?.value?.trim();
+  const sopir = document.getElementById('kir-sopir')?.value?.trim();
+  const ekspedisi = document.getElementById('kir-ekspedisi')?.value?.trim();
+  const hp = document.getElementById('kir-hp')?.value?.trim();
+
+  if (!nopol || !sopir || !ekspedisi || !hp) {
+    showToast('Lengkapi data truk besar terlebih dahulu', 'error');
+    return;
+  }
+
+  let totalKarung = 0;
+  let detail = {};
+
+  if (currentMetode === 'muat') {
+    totalKarung = (counterVals['muat-a']||0) + (muatSlotBOpen ? (counterVals['muat-b']||0) : 0);
+    detail = { slot_a: counterVals['muat-a']||0, slot_b: muatSlotBOpen ? counterVals['muat-b']||0 : null };
+  } else if (currentMetode === 'ngepok') {
+    totalKarung = ngepokList.reduce((s,t) => s+(t.counterVal||0), 0);
+    detail = { truk_kecil: ngepokList.map(t => ({...t})) };
+  } else {
+    totalKarung = kombList.reduce((s,e) => s+(e.counterVal||0), 0);
+    detail = { entries: kombList.map(e => ({...e})) };
+  }
+
+  const record = {
+    id: Date.now() + Math.random(),
+    type: 'pengiriman',
+    metode: currentMetode,
+    nopol: nopol.toUpperCase(),
+    sopir, ekspedisi, hp,
+    total_karung: totalKarung,
+    detail,
+    tanggal: new Date().toISOString()
+  };
+
+  state.pengiriman.push(record);
+  saveState();
+
+  if (useSupabase) {
+    supabaseInsert('pengiriman', {
+      metode: record.metode,
+      nopol: record.nopol,
+      sopir: record.sopir,
+      ekspedisi: record.ekspedisi,
+      hp: record.hp,
+      total_karung: record.total_karung,
+      detail: record.detail,
+      tanggal: record.tanggal
+    }).catch(e => console.warn('Supabase error:', e));
+  }
+
+  showToast('✅ Data pengiriman berhasil disimpan!', 'success');
+
+  // Reset
+  document.getElementById('kir-nopol').value = '';
+  document.getElementById('kir-sopir').value = '';
+  document.getElementById('kir-ekspedisi').value = '';
+  document.getElementById('kir-hp').value = '';
+  resetCounter('muat-a');
+  resetCounter('muat-b');
+  ngepokList = [];
+  kombList = [];
+  renderNgepokList();
+  renderKombTimeline();
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function setHistoryTab(tab) {
+  currentHistoryTab = tab;
+  document.getElementById('htab-penerimaan').classList.toggle('active', tab==='penerimaan');
+  document.getElementById('htab-pengiriman').classList.toggle('active', tab==='pengiriman');
+  renderHistory();
+}
+
+async function renderHistory() {
+  const container = document.getElementById('history-list');
+  const search = document.getElementById('filter-search')?.value?.toLowerCase() || '';
+  const dateFrom = document.getElementById('filter-date-from')?.value || '';
+  const dateTo = document.getElementById('filter-date-to')?.value || '';
+  const filterSupplier = document.getElementById('filter-supplier')?.value?.toLowerCase() || '';
+  const filterEkspedisi = document.getElementById('filter-ekspedisi')?.value?.toLowerCase() || '';
+
+  // Jika Supabase aktif, ambil dari sana
+  if (useSupabase) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⏳</div><div class="empty-state-text">Mengambil data...</div></div>`;
+    try {
+      const table = currentHistoryTab === 'penerimaan' ? 'penerimaan' : 'pengiriman';
+      let filters = '';
+      if (dateFrom) filters += `&tanggal=gte.${dateFrom}T00:00:00`;
+      if (dateTo) filters += `&tanggal=lte.${dateTo}T23:59:59`;
+      const data = await supabaseFetch(table, filters || null);
+      // merge with local state for offline entries
+      state[currentHistoryTab] = data;
+    } catch(e) {
+      console.warn('Supabase fetch error, using local cache:', e);
+    }
+  }
+
+  let data = currentHistoryTab === 'penerimaan' ? [...state.penerimaan] : [...state.pengiriman];
+
+  // Filter
+  data = data.filter(r => {
+    const d = r.tanggal ? r.tanggal.split('T')[0] : '';
+    if (dateFrom && d < dateFrom) return false;
+    if (dateTo && d > dateTo) return false;
+    if (search) {
+      const haystack = [r.nopol, r.sopir, r.supplier, r.ekspedisi].join(' ').toLowerCase();
+      if (!haystack.includes(search)) return false;
+    }
+    if (filterSupplier && !(r.supplier||'').toLowerCase().includes(filterSupplier)) return false;
+    if (filterEkspedisi && !(r.ekspedisi||'').toLowerCase().includes(filterEkspedisi)) return false;
+    return true;
+  });
+
+  // Sort newest first
+  data.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+  if (data.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${currentHistoryTab==='penerimaan'?'📥':'📤'}</div>
+        <div class="empty-state-text">Belum ada data ${currentHistoryTab}</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = data.map(r => {
+    const tgl = r.tanggal ? new Date(r.tanggal) : null;
+    const tglStr = tgl ? tgl.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}) : '';
+    const jamStr = tgl ? tgl.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) : '';
+
+    if (r.type === 'penerimaan') {
+      const rataAll = r.ka_list?.map(k => k.rata).filter(Boolean);
+      const rataAvg = rataAll?.length ? (rataAll.reduce((a,b)=>a+b,0)/rataAll.length).toFixed(2) : '—';
+      return `
+        <div class="history-card">
+          <div class="history-card-head">
+            <div>
+              <div class="history-nopol">${r.nopol}</div>
+              <div style="font-size:12px;color:var(--mid);margin-top:2px;">Slot ${r.slot||'A'}</div>
+            </div>
+            <div class="history-time">${tglStr}<br>${jamStr}</div>
+          </div>
+          <div class="history-meta">
+            <span class="history-chip">👤 ${r.sopir}</span>
+            <span class="history-chip">🏭 ${r.supplier}</span>
+            <span class="history-chip">💧 KA: ${rataAvg}%</span>
+          </div>
+          <div class="history-foot">
+            <div class="history-karung">${r.total_karung||0}<span>karung</span></div>
+            <span style="font-size:11px;color:var(--light);">${r.ka_list?.length||1} blok KA</span>
+          </div>
+        </div>`;
+    } else {
+      return `
+        <div class="history-card">
+          <div class="history-card-head">
+            <div>
+              <div class="history-nopol">${r.nopol}</div>
+              <div style="font-size:12px;color:var(--mid);margin-top:2px;">${r.metode?.toUpperCase()||''}</div>
+            </div>
+            <div class="history-time">${tglStr}<br>${jamStr}</div>
+          </div>
+          <div class="history-meta">
+            <span class="history-chip">👤 ${r.sopir}</span>
+            <span class="history-chip">🚚 ${r.ekspedisi}</span>
+            <span class="history-chip">📞 ${r.hp}</span>
+          </div>
+          <div class="history-foot">
+            <div class="history-karung">${r.total_karung||0}<span>karung</span></div>
+          </div>
+        </div>`;
+    }
+  }).join('');
+}
+
+// ============================================================
+// EXPORT PDF
+// ============================================================
+function exportPDF() {
+  const search = document.getElementById('filter-search')?.value?.toLowerCase() || '';
+  const dateFrom = document.getElementById('filter-date-from')?.value || '';
+  const dateTo = document.getElementById('filter-date-to')?.value || '';
+  const filterSupplier = document.getElementById('filter-supplier')?.value?.toLowerCase() || '';
+  const filterEkspedisi = document.getElementById('filter-ekspedisi')?.value?.toLowerCase() || '';
+
+  let dataPnr = state.penerimaan.filter(r => {
+    const d = r.tanggal ? r.tanggal.split('T')[0] : '';
+    if (dateFrom && d < dateFrom) return false;
+    if (dateTo && d > dateTo) return false;
+    if (search) {
+      const h = [r.nopol,r.sopir,r.supplier].join(' ').toLowerCase();
+      if (!h.includes(search)) return false;
+    }
+    if (filterSupplier && !(r.supplier||'').toLowerCase().includes(filterSupplier)) return false;
+    return true;
+  }).sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+
+  let dataKir = state.pengiriman.filter(r => {
+    const d = r.tanggal ? r.tanggal.split('T')[0] : '';
+    if (dateFrom && d < dateFrom) return false;
+    if (dateTo && d > dateTo) return false;
+    if (search) {
+      const h = [r.nopol,r.sopir,r.ekspedisi].join(' ').toLowerCase();
+      if (!h.includes(search)) return false;
+    }
+    if (filterEkspedisi && !(r.ekspedisi||'').toLowerCase().includes(filterEkspedisi)) return false;
+    return true;
+  }).sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+
+  const win = window.open('', '_blank');
+  const now = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+
+  let pnrRows = dataPnr.map(r => {
+    const tgl = new Date(r.tanggal).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+    const jam = new Date(r.tanggal).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const rataAll = r.ka_list?.map(k=>k.rata).filter(Boolean);
+    const rata = rataAll?.length ? (rataAll.reduce((a,b)=>a+b,0)/rataAll.length).toFixed(2)+'%' : '—';
+    return `<tr><td>${tgl} ${jam}</td><td>${r.nopol}</td><td>${r.sopir}</td><td>${r.supplier}</td><td style="text-align:center">${rata}</td><td style="text-align:right">${r.total_karung||0}</td></tr>`;
+  }).join('');
+
+  let kirRows = dataKir.map(r => {
+    const tgl = new Date(r.tanggal).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+    const jam = new Date(r.tanggal).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    return `<tr><td>${tgl} ${jam}</td><td>${r.nopol}</td><td>${r.sopir}</td><td>${r.ekspedisi}</td><td style="text-align:center">${r.metode?.toUpperCase()||''}</td><td style="text-align:right">${r.total_karung||0}</td></tr>`;
+  }).join('');
+
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Laporan Gudang Jagung</title>
+  <style>
+    body{font-family:Arial,sans-serif;padding:24px;color:#1a1a1a;font-size:13px;}
+    h1{font-size:20px;color:#B45309;margin-bottom:4px;}
+    .sub{color:#666;margin-bottom:24px;font-size:12px;}
+    h2{font-size:14px;color:#334155;margin:20px 0 8px;border-bottom:2px solid #F59E0B;padding-bottom:4px;}
+    table{width:100%;border-collapse:collapse;margin-bottom:24px;}
+    th{background:#0F172A;color:#F59E0B;padding:8px 10px;text-align:left;font-size:11px;letter-spacing:0.5px;}
+    td{padding:7px 10px;border-bottom:1px solid #e2e8f0;}
+    tr:nth-child(even) td{background:#f8fafc;}
+    .total{text-align:right;font-weight:700;color:#B45309;font-size:13px;margin-top:-16px;margin-bottom:24px;}
+    @media print{body{padding:12px}}
+  </style></head><body>
+  <h1>🌽 Laporan Gudang Jagung</h1>
+  <div class="sub">Dicetak: ${now} &nbsp;|&nbsp; Filter: ${dateFrom||'semua'} s/d ${dateTo||'semua'}</div>
+  <h2>📥 Penerimaan (${dataPnr.length} data)</h2>
+  <table><thead><tr><th>Tanggal</th><th>No. Polisi</th><th>Sopir</th><th>Supplier</th><th>Rata KA</th><th>Karung</th></tr></thead>
+  <tbody>${pnrRows||'<tr><td colspan="6" style="text-align:center;color:#94a3b8">Tidak ada data</td></tr>'}</tbody></table>
+  <div class="total">Total: ${dataPnr.reduce((s,r)=>s+(r.total_karung||0),0)} karung</div>
+  <h2>📤 Pengiriman (${dataKir.length} data)</h2>
+  <table><thead><tr><th>Tanggal</th><th>No. Polisi</th><th>Sopir</th><th>Ekspedisi</th><th>Metode</th><th>Karung</th></tr></thead>
+  <tbody>${kirRows||'<tr><td colspan="6" style="text-align:center;color:#94a3b8">Tidak ada data</td></tr>'}</tbody></table>
+  <div class="total">Total: ${dataKir.reduce((s,r)=>s+(r.total_karung||0),0)} karung</div>
+  <script>window.onload=()=>window.print();<\/script></body></html>`);
+  win.document.close();
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+let modalCallback = null;
+function showModal(title, text, cb) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  modalCallback = cb;
+  document.getElementById('modalConfirmBtn').onclick = () => { closeModal(); cb && cb(); };
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type='success') {
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.animation='toastOut 0.3s ease forwards'; setTimeout(()=>t.remove(),300); }, 3500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderPnrSlot('a');
+renderPnrSlot('b');
+
+// ============================================================
+// PWA — SERVICE WORKER REGISTRATION
+// ============================================================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// PWA Install Prompt
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  if (document.getElementById('install-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'install-banner';
+  banner.style.cssText = `
+    position:fixed; bottom:72px; left:12px; right:12px; z-index:300;
+    background:var(--dark); border:1.5px solid var(--amber);
+    border-radius:var(--radius-sm); padding:12px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    box-shadow:var(--shadow-lg);
+    animation: toastIn 0.3s ease;
+  `;
+  banner.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:22px;">📲</span>
+      <div>
+        <div style="font-family:var(--ff-head);font-size:13px;font-weight:800;color:var(--amber);">Install Aplikasi</div>
+        <div style="font-size:11px;color:var(--light);margin-top:1px;">Tambahkan ke Home Screen</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button onclick="dismissInstall()" style="font-family:var(--ff-body);font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:var(--light);cursor:pointer;">Nanti</button>
+      <button onclick="doInstall()" style="font-family:var(--ff-head);font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;border:none;background:var(--amber);color:var(--dark);cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;">Install</button>
+    </div>
+  `;
+  document.body.appendChild(banner);
+}
+
+function doInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(result => {
+    if (result.outcome === 'accepted') showToast('✅ Aplikasi berhasil di-install!', 'success');
+    deferredPrompt = null;
+    dismissInstall();
+  });
+}
+
+function dismissInstall() {
+  const b = document.getElementById('install-banner');
+  if (b) b.remove();
+}
+</script>
+</body>
+</html>
